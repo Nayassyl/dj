@@ -1,0 +1,133 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ product.name }} - My Shop{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'main:product_list' %}" class="text-decoration-none">Products</a>
+            </li>
+
+            {% if product.category %}
+                <li class="breadcrumb-item">
+                    <a href="{% url 'main:product_list_by_category' product.category.slug %}" class="text-decoration-none">
+                        {{ product.category.name }}
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+                {% else %}
+                    <div class="p-5 text-center text-muted">
+                        No image available
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="d-flex align-items-start justify-content-between gap-3">
+                <div>
+                    <h1 class="display-6 mb-2">{{ product.name }}</h1>
+
+                    {% if product.category %}
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark border">
+                                {{ product.category.name }}
+                            </span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if product.available %}
+                    <span class="badge bg-success align-self-start">In stock</span>
+                {% else %}
+                    <span class="badge bg-secondary align-self-start">Out of stock</span>
+                {% endif %}
+            </div>
+
+            <div class="card border-0 bg-light p-3 mb-3">
+                <div class="d-flex align-items-end justify-content-between">
+                    <div class="text-muted">Price</div>
+                    <div class="fs-2 fw-bold">{{ product.price }} ₸</div>
+                </div>
+            </div>
+
+            {% if product.description %}
+                <h5 class="mt-4 mb-2">Description</h5>
+                <div class="text-secondary" style="white-space: pre-line;">
+                    {{ product.description }}
+                </div>
+            {% else %}
+                <div class="text-muted mt-4">No description yet.</div>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-4">
+                <a href="{% url 'main:product_list' %}" class="btn btn-outline-secondary">
+                    Back to products
+                </a>
+                <a href="{% url 'main:product_list' %}" class="btn btn-primary">
+                    Continue shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if related_products %}
+        <hr class="my-5">
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="mb-0">Related products</h3>
+        </div>
+
+        <div class="row g-3">
+            {% for p in related_products %}
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="{{ p.get_absolute_url }}" class="text-decoration-none">
+                            {% if p.image %}
+                                <img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.name }}">
+                            {% else %}
+                                <div class="p-4 text-center text-muted">No image</div>
+                            {% endif %}
+                        </a>
+
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title mb-1">
+                                <a href="{{ p.get_absolute_url }}" class="text-decoration-none text-dark">
+                                    {{ p.name }}
+                                </a>
+                            </h6>
+
+                            {% if p.category %}
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark border">{{ p.category.name }}</span>
+                                </div>
+                            {% endif %}
+
+                            <div class="mt-auto d-flex align-items-center justify-content-between">
+                                <span class="fw-semibold">{{ p.price }} ₸</span>
+                                <a href="{{ p.get_absolute_url }}" class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

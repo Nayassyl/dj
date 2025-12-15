@@ -13,6 +13,9 @@ class Category(models.Model):
     def __str__(self):
         return self.name
     
+    def get_absolute_url(self): # возвращает URL для конкретной категории
+        from django.urls import reverse
+        return reverse("main:product_list_by_category", args=[self.slug]) # main - namespace, product_list_by_category - name в urls.py, args - параметры для формирования URL
 
 class Product(models.Model):
     category = models.ForeignKey(Category, related_name="products", on_delete = models.CASCADE) 
@@ -35,6 +38,10 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse("main:product_detail", args=[self.id, self.slug])
     
 
 
