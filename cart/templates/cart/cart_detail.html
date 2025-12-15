@@ -35,9 +35,12 @@
                         <button type="submit" class="btn btn-danger btn-sm">Remove</button>
                     </form>
                 </td>
+                <td>{{ item.product.price }} ₸</td>
+                <td>{{ item.total_price }} ₸</td>
             </tr>
+                
             {% endfor %}
-
+            
             <tr>
                 <td colspan="4" class="text-end"><strong>Total:</strong></td>
                 <td><strong>{{ cart.get_total_price }} ₸</strong></td>
